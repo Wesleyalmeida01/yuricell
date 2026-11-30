@@ -225,7 +225,7 @@ export default function App() {
       <header className="navbar">
         <div className="container nav-inner">
           <button className="brand" onClick={() => scrollToId('inicio')} aria-label="Voltar ao início">
-            <span className="brand-mark"><img src={`${import.meta.env.BASE_URL}yuricell-symbol.jpg`} alt="" /></span>
+            <span className="brand-mark"><img src={`${import.meta.env.BASE_URL}yuricell-symbol-transparent.png`} alt="" /></span>
             <span className="brand-copy"><span className="brand-name"><strong>Yuri</strong><b>Cell</b></span><small>assistência técnica</small></span>
           </button>
           <nav id="primary-navigation" className={menuOpen ? 'nav-links nav-links-open' : 'nav-links'}>
