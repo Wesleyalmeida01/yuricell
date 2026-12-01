@@ -211,6 +211,8 @@ section[id] { scroll-margin-top:92px; }
   .control-dots button { position:relative; width:24px; height:24px; background:transparent; }
   .control-dots button::after { position:absolute; top:9px; left:9px; width:6px; height:6px; border-radius:50%; background:#d8cadd; content:""; }
   .control-dots button.active::after { width:18px; border-radius:10px; background:var(--orange); }
+  .control-dots button.active { width:24px; background:transparent; }
+  .control-dots button.active::after { left:3px; }
   .quote-layout { gap:28px; }
   .quote-info > p { margin:16px 0 22px; }
   .quote-info-list { gap:12px; }
@@ -288,16 +290,16 @@ section[id] { scroll-margin-top:92px; }
 @media (max-width:700px) {
   .hero-grid { padding-top:48px; }
   .hero h1 { font-size:clamp(39px,11.5vw,52px); }
-  .hero-visual { width:min(100%,430px); margin:18px auto 0; transform:scale(.82); transform-origin:top center; }
+  .hero-visual { width:min(100%,430px); margin:18px auto -77px; min-height:430px; transform:scale(.82); transform-origin:top center; }
   .service-grid { gap:12px; }
   .service-card { padding:22px; }
 }
 
 @media (max-width:420px) {
-  .hero-visual { width:100%; min-height:292px; margin:18px auto 0; transform:scale(.68); transform-origin:top center; }
+  .hero-visual { width:100%; min-height:430px; margin:18px auto -112px; transform:scale(.74); transform-origin:top center; }
   .hero-actions .button-primary { min-height:48px; }
 }
 
 @media (max-width:360px) {
-  .hero-visual { min-height:252px; transform:scale(.58); }
+  .hero-visual { min-height:430px; margin-bottom:-181px; transform:scale(.58); }
 }
