@@ -48,9 +48,9 @@ const services = [
   { icon: BatteryCharging, tag: 'Energia de volta', title: 'Conector de carga', text: 'Seu celular só carrega em uma posição? Fazemos a troca do conector com precisão.' },
   { icon: Sparkles, tag: 'Recuperação', title: 'Banho químico', text: 'Seu aparelho molhou? A limpeza técnica reduz a oxidação e ajuda a recuperar a placa.' },
   { icon: Wrench, tag: 'Alta complexidade', title: 'Reparo em placa', text: 'Diagnóstico de bancada para falhas que exigem microscópio, experiência e cuidado.' },
-  { icon: Laptop, tag: 'Software', title: 'Formatação de notebook', text: 'Reinstalação e configuração do sistema para deixar seu notebook pronto para uso.' },
+  { icon: Laptop, tag: 'Software', title: 'Formatação de computadores', text: 'Reinstalação e configuração do sistema para deixar seu computador pronto para uso.' },
   { icon: ShieldCheck, tag: 'Cuidado e durabilidade', title: 'Manutenção preventiva', text: 'Limpeza interna e revisão para ajudar a evitar superaquecimento e falhas.' },
-  { icon: Zap, tag: 'Mais desempenho', title: 'Upgrade de notebook', text: 'Instalação de SSD ou expansão de memória, conforme a compatibilidade do aparelho.' },
+  { icon: Zap, tag: 'Mais desempenho', title: 'Upgrade de notebooks e desktops', text: 'Instalação de SSD ou expansão de memória, conforme a compatibilidade do equipamento.' },
   { icon: MonitorSmartphone, tag: 'PC sob medida', title: 'Montagem de equipamento', text: 'Montagem e configuração de computadores conforme os componentes e o uso desejado.' },
 ];
 
