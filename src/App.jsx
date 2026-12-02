@@ -18,7 +18,6 @@ import {
   ShieldCheck,
   Star,
   Store,
-  Truck,
   Wrench,
   Sun,
 } from 'lucide-react';
@@ -199,21 +198,18 @@ export default function App() {
           <div className="container hero-grid">
             <motion.div className="hero-copy" initial={revealInitial} animate="visible" variants={reveal}>
               <div className="eyebrow"><span className="eyebrow-line" /> ASSISTÊNCIA TÉCNICA ESPECIALIZADA</div>
-              <h1>Seu aparelho em boas mãos<span className="accent-dot">.</span></h1>
-              <p className="hero-lead">Consertamos celulares e notebooks com transparência, agilidade e o cuidado que o seu aparelho merece.</p>
+              <h1>Seu celular de volta. Sua rotina também<span className="accent-dot">.</span></h1>
+              <p className="hero-lead">Conserto de celulares e notebooks no José Walter, com diagnóstico claro e orçamento antes de qualquer reparo.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href={whatsappUrl()} onClick={(event) => { if (!WHATSAPP_NUMBER) { event.preventDefault(); scrollToId('orcamento'); } }}><WhatsAppIcon size={19} /> Solicitar orçamento <ArrowRight size={17} /></a>
-                <button className="button button-ghost" onClick={() => scrollToId('servicos')}>Conhecer serviços <ArrowRight size={17} /></button>
+                <button className="button button-ghost" onClick={() => scrollToId('trabalhos')}>Ver consertos realizados <ArrowRight size={17} /></button>
               </div>
               <div className="hero-trust"><div className="avatar-stack"><span>YC</span><span>✓</span><span>★</span></div><div><div className="stars"><Star size={14} fill="currentColor" /><Star size={14} fill="currentColor" /><Star size={14} fill="currentColor" /><Star size={14} fill="currentColor" /><Star size={14} fill="currentColor" /></div><p>4,7 estrelas no Google · 7 avaliações</p></div></div>
             </motion.div>
-            <motion.div className="hero-visual" initial={reducedMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reducedMotion ? 0 : 0.7, delay: 0.15 }}>
-              <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
-              <div className="device-card phone-card"><div className="phone-notch" /><div className="phone-screen"><div className="screen-label">YURI CELL</div><div className="screen-logo"><img src={`${import.meta.env.BASE_URL}yuricell-symbol.jpg`} alt="Yuri Cell" /></div><span className="screen-status"><Check size={12} /> pronto para voltar</span></div></div>
-              <div className="device-card laptop-card"><div className="laptop-top"><div className="laptop-camera" /><div className="laptop-ui"><span /><span /><span /></div></div><div className="laptop-base" /></div>
-              <div className="floating-badge warranty-badge"><ShieldCheck size={21} /><span><b>90 dias</b><small>de garantia</small></span></div>
-              <div className="floating-badge pickup-badge"><Truck size={20} /><span><b>Leva & traz</b><small>consulte disponibilidade</small></span></div>
-              <div className="visual-caption"><span className="caption-icon"><Wrench size={16} /></span><span><b>Diagnóstico preciso</b><small>Feito por quem entende</small></span></div>
+            <motion.div className="hero-visual hero-photo" initial={reducedMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.7, delay: 0.15 }}>
+              <img src={`${import.meta.env.BASE_URL}servico-android-tela-1.jpeg`} alt="Celulares com tela danificada e reparada, trabalho realizado pela Yuri Cell" />
+              <div className="hero-photo-caption"><span className="hero-photo-check"><Check size={16} /></span><span><b>Reparo feito com cuidado</b><small>Um pouco do nosso trabalho</small></span></div>
+              <div className="hero-photo-badge"><ShieldCheck size={18} /><span><b>Orçamento gratuito</b><small>Sem compromisso</small></span></div>
             </motion.div>
           </div>
           <div className="hero-bottom container"><div className="hero-bottom-item"><Check size={16} /> Orçamento sem compromisso</div><div className="hero-bottom-item"><Check size={16} /> Peças de qualidade</div><div className="hero-bottom-item"><Check size={16} /> Atendimento próximo</div></div>
@@ -223,6 +219,20 @@ export default function App() {
           <div className="container">
             <motion.div className="section-heading" initial={revealInitial} whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={reveal}><div><div className="eyebrow"><span className="eyebrow-line" /> O QUE A GENTE FAZ</div><h2>Seu problema tem solução<span className="accent-dot">.</span></h2></div><p>Do reparo mais simples ao diagnóstico avançado, nossa bancada está pronta para cuidar do seu aparelho.</p></motion.div>
             <div className="service-grid">{services.map((service, index) => <motion.article className="service-card" key={service.title} initial={revealInitial} whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{ ...reveal, visible: { ...reveal.visible, transition: { ...reveal.visible.transition, delay: index * 0.07 } } }}><div className="service-icon"><service.icon size={23} /></div><span className="service-tag">{service.tag}</span><h3>{service.title}</h3><p>{service.text}</p><button onClick={() => scrollToId('orcamento')}>Quero esse serviço <ArrowRight size={15} /></button></motion.article>)}</div>
+          </div>
+        </section>
+
+        <section className="process-section section" id="como-funciona">
+          <div className="container">
+            <motion.div className="section-heading" initial={revealInitial} whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal}>
+              <div><div className="eyebrow"><span className="eyebrow-line" /> SIMPLES E TRANSPARENTE</div><h2>Do primeiro oi ao aparelho pronto<span className="accent-dot">.</span></h2></div>
+              <p>Você acompanha cada etapa e decide com tranquilidade. Nada é feito sem a sua aprovação.</p>
+            </motion.div>
+            <div className="process-grid">
+              <article className="process-card"><span className="process-number">01</span><div className="process-icon"><WhatsAppIcon size={21} /></div><h3>Conte o que aconteceu</h3><p>Chame a equipe no WhatsApp e explique o problema do seu aparelho.</p></article>
+              <article className="process-card"><span className="process-number">02</span><div className="process-icon"><Wrench size={21} /></div><h3>Receba o diagnóstico</h3><p>Avaliamos o aparelho e explicamos o serviço, o prazo e o orçamento.</p></article>
+              <article className="process-card"><span className="process-number">03</span><div className="process-icon"><Check size={21} /></div><h3>Você aprova. A gente resolve.</h3><p>Só começamos após sua autorização. O reparo tem garantia de até 90 dias.</p></article>
+            </div>
           </div>
         </section>
 
