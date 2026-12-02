@@ -13,6 +13,8 @@ import {
   Instagram,
   MapPin,
   Moon,
+  Pause,
+  Play,
   Phone,
   Quote,
   ShieldCheck,
@@ -55,18 +57,29 @@ export default function App() {
     }
   });
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [activeFaq, setActiveFaq] = useState(0);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [activeServicePhoto, setActiveServicePhoto] = useState(0);
   const [pausePhotoCarousel, setPausePhotoCarousel] = useState(false);
   const [pauseTestimonialCarousel, setPauseTestimonialCarousel] = useState(false);
+  const [photosPlaying, setPhotosPlaying] = useState(true);
+  const [testimonialsPlaying, setTestimonialsPlaying] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [sent, setSent] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [quoteSectionVisible, setQuoteSectionVisible] = useState(false);
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({ resolver: zodResolver(quoteSchema) });
   const revealInitial = reducedMotion ? 'visible' : 'hidden';
-  const brandLogoSrc = `${import.meta.env.BASE_URL}${darkMode ? 'yuricell-symbol-dark.png' : 'yuricell-symbol-transparent.png'}`;
+  const brandLogoSrc = `${import.meta.env.BASE_URL}${darkMode || !scrolled ? 'yuricell-symbol-dark.png' : 'yuricell-symbol-transparent.png'}`;
+
+  useEffect(() => {
+    const updateScrollState = () => setScrolled(window.scrollY > 20);
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+
+    return () => window.removeEventListener('scroll', updateScrollState);
+  }, []);
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -105,24 +118,24 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (pauseTestimonialCarousel || reducedMotion) return undefined;
+    if (!testimonialsPlaying || pauseTestimonialCarousel || reducedMotion) return undefined;
 
     const reviewTimer = window.setInterval(() => {
       setActiveTestimonial((current) => (current + 1) % testimonials.length);
-    }, 3000);
+    }, 4500);
 
     return () => window.clearInterval(reviewTimer);
-  }, [pauseTestimonialCarousel, reducedMotion]);
+  }, [pauseTestimonialCarousel, reducedMotion, testimonialsPlaying]);
 
   useEffect(() => {
-    if (pausePhotoCarousel || reducedMotion) return undefined;
+    if (!photosPlaying || pausePhotoCarousel || reducedMotion) return undefined;
 
     const photoTimer = window.setInterval(() => {
       setActiveServicePhoto((current) => (current + 1) % servicePhotos.length);
-    }, 3000);
+    }, 4500);
 
     return () => window.clearInterval(photoTimer);
-  }, [pausePhotoCarousel, reducedMotion]);
+  }, [pausePhotoCarousel, photosPlaying, reducedMotion]);
 
   const onSubmit = (data) => {
     const message = `Olá, Yuri Cell! Meu nome é ${data.name}.\nAparelho: ${data.device}\nTelefone: ${data.phone}\nProblema: ${data.message}`;
@@ -154,14 +167,7 @@ export default function App() {
   return (
     <div className={darkMode ? 'site-shell dark-theme' : 'site-shell'}>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-      <div className="top-strip">
-        <div className="container top-strip-inner">
-          <span><span className="dot-live" /> Atendimento técnico com garantia de 90 dias</span>
-          <span className="top-strip-right"><Clock3 size={14} /> Segunda a sexta · 08:00 às 18:00</span>
-        </div>
-      </div>
-
-      <header className="navbar">
+      <header className={scrolled ? 'navbar navbar-scrolled' : 'navbar navbar-on-hero'}>
         <div className="container nav-inner">
           <button className="brand" onClick={() => scrollToId('inicio')} aria-label="Voltar ao início">
             <span className="brand-mark"><img src={brandLogoSrc} alt="" /></span>
@@ -169,6 +175,7 @@ export default function App() {
           </button>
           <nav id="primary-navigation" className={menuOpen ? 'nav-links nav-links-open' : 'nav-links'}>
             <button onClick={() => { scrollToId('servicos'); setMenuOpen(false); }}>Serviços</button>
+            <button onClick={() => { scrollToId('trabalhos'); setMenuOpen(false); }}>Trabalhos</button>
             <button onClick={() => { scrollToId('diferenciais'); setMenuOpen(false); }}>Por que a Yuri Cell</button>
             <button onClick={() => { scrollToId('depoimentos'); setMenuOpen(false); }}>Avaliações</button>
             <button onClick={() => { scrollToId('duvidas'); setMenuOpen(false); }}>Dúvidas</button>
@@ -197,28 +204,42 @@ export default function App() {
           <div className="hero-glow hero-glow-two" />
           <div className="container hero-grid">
             <motion.div className="hero-copy" initial={revealInitial} animate="visible" variants={reveal}>
-              <div className="eyebrow"><span className="eyebrow-line" /> ASSISTÊNCIA TÉCNICA ESPECIALIZADA</div>
-              <h1>Seu celular de volta. Sua rotina também<span className="accent-dot">.</span></h1>
+              <div className="hero-status"><span className="dot-live" /> Aberto de segunda a sexta · 08h às 18h</div>
+              <h1>Seu celular de volta. <span className="hero-highlight">Sua rotina também.</span></h1>
               <p className="hero-lead">Conserto de celulares e notebooks no José Walter, com diagnóstico claro e orçamento antes de qualquer reparo.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href={whatsappUrl()} onClick={(event) => { if (!WHATSAPP_NUMBER) { event.preventDefault(); scrollToId('orcamento'); } }}><WhatsAppIcon size={19} /> Solicitar orçamento <ArrowRight size={17} /></a>
                 <button className="button button-ghost" onClick={() => scrollToId('trabalhos')}>Ver consertos realizados <ArrowRight size={17} /></button>
               </div>
-              <div className="hero-trust"><div className="avatar-stack"><span>YC</span><span>✓</span><span>★</span></div><div><div className="stars"><Star size={14} fill="currentColor" /><Star size={14} fill="currentColor" /><Star size={14} fill="currentColor" /><Star size={14} fill="currentColor" /><Star size={14} fill="currentColor" /></div><p>4,7 estrelas no Google · 7 avaliações</p></div></div>
+              <div className="hero-trust"><div className="avatar-stack"><span>ML</span><span>KA</span><span>AS</span><span>FM</span></div><div><div className="stars"><Star size={14} fill="currentColor" /><Star size={14} fill="currentColor" /><Star size={14} fill="currentColor" /><Star size={14} fill="currentColor" /><Star size={14} fill="currentColor" /></div><p>4,7 no Google · 7 avaliações</p></div></div>
             </motion.div>
             <motion.div className="hero-visual hero-photo" initial={reducedMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.7, delay: 0.15 }}>
               <img src={`${import.meta.env.BASE_URL}servico-android-tela-1.jpeg`} alt="Celulares com tela danificada e reparada, trabalho realizado pela Yuri Cell" />
-              <div className="hero-photo-caption"><span className="hero-photo-check"><Check size={16} /></span><span><b>Reparo feito com cuidado</b><small>Um pouco do nosso trabalho</small></span></div>
-              <div className="hero-photo-badge"><ShieldCheck size={18} /><span><b>Orçamento gratuito</b><small>Sem compromisso</small></span></div>
+              <div className="hero-photo-caption"><span className="hero-photo-check"><Check size={16} /></span><span><b>Tela trocada, aparelho novo de novo</b><small>Samsung Galaxy A02s · reparo de tela</small></span></div>
+              <div className="hero-photo-badge"><ShieldCheck size={18} /><span><b>Garantia de 90 dias</b><small>em todos os reparos</small></span></div>
             </motion.div>
           </div>
           <div className="hero-bottom container"><div className="hero-bottom-item"><Check size={16} /> Orçamento sem compromisso</div><div className="hero-bottom-item"><Check size={16} /> Peças de qualidade</div><div className="hero-bottom-item"><Check size={16} /> Atendimento próximo</div></div>
+          <section className="marquee-section" aria-label="Categorias de aparelhos atendidos">
+            <div className="marquee-track">
+              {[0, 1].map((group) => (
+                <div className="marquee-group" key={group} aria-hidden={group === 1}>
+                  {[...deviceCategories, ...deviceCategories].map((category, index) => (
+                    <React.Fragment key={`${category}-${index}`}>
+                      <span>{category}</span>
+                      <i aria-hidden="true">✦</i>
+                    </React.Fragment>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
         </section>
 
         <section className="services-section section" id="servicos">
           <div className="container">
             <motion.div className="section-heading" initial={revealInitial} whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={reveal}><div><div className="eyebrow"><span className="eyebrow-line" /> O QUE A GENTE FAZ</div><h2>Seu problema tem solução<span className="accent-dot">.</span></h2></div><p>Do reparo mais simples ao diagnóstico avançado, nossa bancada está pronta para cuidar do seu aparelho.</p></motion.div>
-            <div className="service-grid">{services.map((service, index) => <motion.article className="service-card" key={service.title} initial={revealInitial} whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{ ...reveal, visible: { ...reveal.visible, transition: { ...reveal.visible.transition, delay: index * 0.07 } } }}><div className="service-icon"><service.icon size={23} /></div><span className="service-tag">{service.tag}</span><h3>{service.title}</h3><p>{service.text}</p><button onClick={() => scrollToId('orcamento')}>Quero esse serviço <ArrowRight size={15} /></button></motion.article>)}</div>
+            <div className="service-grid">{services.map((service, index) => <motion.article className={index === 0 ? 'service-card service-card-featured' : 'service-card'} key={service.title} initial={revealInitial} whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{ ...reveal, visible: { ...reveal.visible, transition: { ...reveal.visible.transition, delay: index * 0.07 } } }}><div className="service-card-header"><div className="service-icon"><service.icon size={23} /></div><span className="service-tag">{service.tag}</span></div><h3>{service.title}</h3><p>{service.text}</p><button onClick={() => scrollToId('orcamento')}>Quero esse serviço <ArrowRight size={15} /></button></motion.article>)}</div>
           </div>
         </section>
 
@@ -233,21 +254,6 @@ export default function App() {
               <article className="process-card"><span className="process-number">02</span><div className="process-icon"><Wrench size={21} /></div><h3>Receba o diagnóstico</h3><p>Avaliamos o aparelho e explicamos o serviço, o prazo e o orçamento.</p></article>
               <article className="process-card"><span className="process-number">03</span><div className="process-icon"><Check size={21} /></div><h3>Você aprova. A gente resolve.</h3><p>Só começamos após sua autorização. O reparo tem garantia de até 90 dias.</p></article>
             </div>
-          </div>
-        </section>
-
-        <section className="marquee-section" aria-label="Categorias de aparelhos atendidos">
-          <div className="marquee-track">
-            {[0, 1].map((group) => (
-              <div className="marquee-group" key={group} aria-hidden={group === 1}>
-                {deviceCategories.map((category) => (
-                  <React.Fragment key={category}>
-                    <span>{category}</span>
-                    <i aria-hidden="true">✦</i>
-                  </React.Fragment>
-                ))}
-              </div>
-            ))}
           </div>
         </section>
 
@@ -295,6 +301,7 @@ export default function App() {
                 </AnimatePresence>
               </div>
               <div className="work-gallery-info" role="group" aria-roledescription="slide" aria-label={`Foto ${activeServicePhoto + 1} de ${servicePhotos.length}`}>
+                <span className="work-gallery-count">{String(activeServicePhoto + 1).padStart(2, '0')} / {String(servicePhotos.length).padStart(2, '0')}</span>
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={servicePhotos[activeServicePhoto].image}
@@ -309,18 +316,20 @@ export default function App() {
                     <div className="work-gallery-service"><Wrench size={16} /> {servicePhotos[activeServicePhoto].service}</div>
                   </motion.div>
                 </AnimatePresence>
+                <div className="work-gallery-thumbnails" aria-label="Escolher foto do serviço">
+                  {servicePhotos.map((photo, index) => (
+                    <button
+                      key={photo.image}
+                      className={index === activeServicePhoto ? 'active' : ''}
+                      onClick={() => setActiveServicePhoto(index)}
+                      aria-label={`Ver foto ${index + 1}: ${photo.title}`}
+                      aria-current={index === activeServicePhoto ? 'true' : undefined}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}${photo.image}`} alt="" loading="lazy" />
+                    </button>
+                  ))}
+                </div>
                 <div className="work-gallery-controls">
-                  <div className="control-dots">
-                    {servicePhotos.map((photo, index) => (
-                      <button
-                        key={photo.image}
-                        className={index === activeServicePhoto ? 'active' : ''}
-                        onClick={() => setActiveServicePhoto(index)}
-                        aria-label={`Ver foto ${index + 1}: ${photo.title}`}
-                        aria-current={index === activeServicePhoto ? 'true' : undefined}
-                      />
-                    ))}
-                  </div>
                   <div className="work-gallery-arrows">
                     <button
                       onClick={() => setActiveServicePhoto((current) => (current - 1 + servicePhotos.length) % servicePhotos.length)}
@@ -331,6 +340,13 @@ export default function App() {
                       aria-label="Ver próxima foto"
                     ><ChevronRight size={20} /></button>
                   </div>
+                  <button
+                    className="carousel-toggle"
+                    onClick={() => setPhotosPlaying((playing) => !playing)}
+                    aria-label={photosPlaying ? 'Pausar fotos' : 'Reproduzir fotos'}
+                  >
+                    {photosPlaying ? <Pause size={17} /> : <Play size={17} />}
+                  </button>
                 </div>
               </div>
             </motion.div>
@@ -361,7 +377,16 @@ export default function App() {
             >
               <div className="quote-mark">{testimonials[activeTestimonial].text ? <Quote size={24} fill="currentColor" /> : <Star size={24} fill="currentColor" />}</div>
               <AnimatePresence mode="wait" initial={false}><motion.div key={activeTestimonial} className="testimonial-slide" initial={{ y: 10 }} animate={{ y: 0 }} exit={{ y: -10 }} transition={{ duration: reducedMotion ? 0 : 0.38, ease: 'easeOut' }}>{testimonials[activeTestimonial].text ? <p className="testimonial-text">“{testimonials[activeTestimonial].text}”</p> : <p className="testimonial-text">Esta avaliação foi registrada no Google, mas não tem comentário escrito.</p>}<div className="testimonial-author"><div className="author-avatar">{testimonials[activeTestimonial].initials}</div><div><strong>{testimonials[activeTestimonial].name}</strong><small>{testimonials[activeTestimonial].detail}</small></div></div></motion.div></AnimatePresence>
-              <div className="testimonial-controls"><div className="control-dots">{testimonials.map((item, index) => <button key={`${item.name}-${index}`} className={index === activeTestimonial ? 'active' : ''} onClick={() => setActiveTestimonial(index)} aria-label={`Ver avaliação ${index + 1}`} aria-current={index === activeTestimonial ? 'true' : undefined} />)}</div></div>
+              <div className="testimonial-controls">
+                <div className="control-dots">{testimonials.map((item, index) => <button key={`${item.name}-${index}`} className={index === activeTestimonial ? 'active' : ''} onClick={() => setActiveTestimonial(index)} aria-label={`Ver avaliação ${index + 1}`} aria-current={index === activeTestimonial ? 'true' : undefined} />)}</div>
+                <button
+                  className="carousel-toggle"
+                  onClick={() => setTestimonialsPlaying((playing) => !playing)}
+                  aria-label={testimonialsPlaying ? 'Pausar avaliações' : 'Reproduzir avaliações'}
+                >
+                  {testimonialsPlaying ? <Pause size={15} /> : <Play size={15} />}
+                </button>
+              </div>
             </motion.div>
           </div>
         </section>
