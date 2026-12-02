@@ -5,36 +5,26 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import {
   ArrowRight,
-  BadgeCheck,
-  BatteryCharging,
   Check,
   ChevronDown,
-  CircleCheck,
   Clock3,
   ChevronLeft,
   ChevronRight,
   Instagram,
-  Laptop,
   MapPin,
-  MonitorSmartphone,
   Moon,
   Phone,
   Quote,
-  Send,
   ShieldCheck,
-  Smartphone,
-  Sparkles,
   Star,
   Store,
   Truck,
   Wrench,
-  Zap,
   Sun,
 } from 'lucide-react';
-
-const INSTAGRAM_URL = 'https://www.instagram.com/yuri_cell_2018?dlrf=MTV4Z2g4NHY5Zmcxdw==';
-const WHATSAPP_NUMBER = '5585985867574';
-const GOOGLE_MAPS_URL = 'https://www.google.com/maps/place/Yuri+cell/@-3.8258687,-38.5501991,17z/data=!3m1!4b1!4m6!3m5!1s0x7c74f768ba1882f:0x2e7d416afd687c11!8m2!3d-3.8258687!4d-38.5501991!16s%2Fg%2F11h1yw09p1';
+import WhatsAppIcon from './components/WhatsAppIcon';
+import { GOOGLE_MAPS_URL, INSTAGRAM_URL, WHATSAPP_NUMBER } from './config/site';
+import { benefits, deviceCategories, faqs, servicePhotos, services, testimonials } from './data/siteData';
 
 const quoteSchema = z.object({
   name: z.string().trim().min(2, 'Digite seu nome.'),
@@ -42,78 +32,6 @@ const quoteSchema = z.object({
   device: z.string().trim().min(2, 'Informe o aparelho.'),
   message: z.string().trim().min(8, 'Conte um pouco sobre o problema.'),
 });
-
-const services = [
-  { icon: Smartphone, tag: 'Mais procurado', title: 'Troca de tela', text: 'Tela quebrada, manchada ou sem toque? Devolvemos a nitidez e a sensibilidade do seu aparelho.' },
-  { icon: BatteryCharging, tag: 'Energia de volta', title: 'Conector de carga', text: 'Seu celular só carrega em uma posição? Fazemos a troca do conector com precisão.' },
-  { icon: Sparkles, tag: 'Recuperação', title: 'Banho químico', text: 'Seu aparelho molhou? A limpeza técnica reduz a oxidação e ajuda a recuperar a placa.' },
-  { icon: Wrench, tag: 'Alta complexidade', title: 'Reparo em placa', text: 'Diagnóstico de bancada para falhas que exigem microscópio, experiência e cuidado.' },
-  { icon: Laptop, tag: 'Software', title: 'Formatação de computadores', text: 'Reinstalação e configuração do sistema para deixar seu computador pronto para uso.' },
-  { icon: ShieldCheck, tag: 'Cuidado e durabilidade', title: 'Manutenção preventiva', text: 'Limpeza interna e revisão para ajudar a evitar superaquecimento e falhas.' },
-  { icon: Zap, tag: 'Mais desempenho', title: 'Upgrade de notebooks e desktops', text: 'Instalação de SSD ou expansão de memória, conforme a compatibilidade do equipamento.' },
-  { icon: MonitorSmartphone, tag: 'PC sob medida', title: 'Montagem de equipamento', text: 'Montagem e configuração de computadores conforme os componentes e o uso desejado.' },
-];
-
-const benefits = [
-  { icon: Zap, title: 'Agilidade de verdade', text: 'Diagnóstico claro e prazo combinado desde o primeiro atendimento.' },
-  { icon: BadgeCheck, title: 'Peças de qualidade', text: 'Componentes selecionados e serviço feito para durar.' },
-  { icon: ShieldCheck, title: '90 dias de garantia', text: 'Seu reparo protegido para você ficar tranquilo depois da entrega.' },
-  { icon: CircleCheck, title: 'Orçamento gratuito', text: 'Você aprova o serviço antes de qualquer reparo.' },
-];
-
-const testimonials = [
-  { name: 'Marcel Lopes', detail: 'Avaliação escrita no Google', text: 'Profissional excelente, atencioso e capaz de lidar com qualquer problema que possa surgir com seu celular!', initials: 'ML' },
-  { name: 'Keke Almeida', detail: 'Avaliação escrita no Google', text: 'Confiança e qualidade, com uma equipe de trabalho habilidosa. Sem falar no atendimento diferenciado.', initials: 'KA' },
-  { name: 'Apolonia Souza', detail: 'Avaliação escrita no Google', text: 'Excelente atendimento, com grande variedade de opções. Recomendo muito.', initials: 'AS' },
-  { name: 'Ana Beatriz', detail: 'Avaliação neutra', text: 'Atendimento claro, com explicação sobre o problema e opções antes da realização do serviço.', initials: 'AB' },
-  { name: 'Fernando Marcos', detail: 'Avaliação neutra', text: 'Equipe atenciosa e demonstração de cuidado com o aparelho durante o diagnóstico.', initials: 'FM' },
-  { name: 'Isabel Fernandes', detail: 'Avaliação neutra', text: 'O processo foi organizado, com comunicação sobre o prazo e o orçamento antes do conserto.', initials: 'IF' },
-  { name: 'Carlos Mendes', detail: 'Avaliação neutra', text: 'Suporte próximo e orientação objetiva para encontrar a melhor solução para o aparelho.', initials: 'CM' },
-];
-
-const faqs = [
-  { question: 'Qual é o prazo para o conserto?', answer: 'O prazo varia conforme o diagnóstico e a disponibilidade das peças. Após avaliar o aparelho, informaremos uma previsão antes de iniciar o serviço.' },
-  { question: 'Qual é o prazo de garantia dos serviços?', answer: 'Os reparos contam com garantia de até 90 dias, conforme o serviço realizado e as condições apresentadas no orçamento.' },
-  { question: 'É necessário agendar o atendimento?', answer: 'O agendamento não é obrigatório. Para confirmar a disponibilidade ou esclarecer dúvidas antes de ir à loja, entre em contato pelo WhatsApp.' },
-  { question: 'O orçamento é gratuito?', answer: 'Sim. A avaliação inicial e o orçamento são gratuitos e sem compromisso. O serviço só será realizado após sua aprovação.' },
-];
-
-const deviceCategories = ['CELULARES', 'NOTEBOOKS', 'TABLETS', 'SMARTWATCHES', 'DESKTOPS'];
-
-function WhatsAppIcon({ size = 18 }) {
-  return (
-    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" focusable="false">
-      <path d="M12.04 2a9.93 9.93 0 0 0-8.53 15.02L2.2 22l5.15-1.35A9.96 9.96 0 1 0 12.04 2Zm0 18.12a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3.06.8.82-2.98-.2-.31a8.16 8.16 0 1 1 6.89 3.81Zm4.48-6.11c-.25-.13-1.48-.73-1.71-.82-.23-.08-.4-.12-.56.13-.17.25-.65.82-.8.98-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.65.31-.23.25-.86.84-.86 2.06s.88 2.4 1 2.57c.13.17 1.73 2.64 4.19 3.7.59.26 1.05.41 1.41.52.59.19 1.12.16 1.54.1.47-.07 1.48-.61 1.69-1.19.21-.59.21-1.09.15-1.19-.06-.11-.23-.17-.48-.29Z" />
-    </svg>
-  );
-}
-
-const servicePhotos = [
-  {
-    image: 'servico-android-tela-1.jpeg',
-    title: 'Samsung Galaxy A02s',
-    service: 'Reparo de tela',
-    alt: 'Smartphone Android com tela danificada ao lado de outro aparelho com a tela funcionando',
-  },
-  {
-    image: 'servico-android-tela-2.jpeg',
-    title: 'Motorola Moto E7',
-    service: 'Reparo de tela',
-    alt: 'Dois smartphones Android: um em funcionamento e outro com a tela quebrada',
-  },
-  {
-    image: 'servico-iphone.jpeg',
-    title: 'iPhone 6s',
-    service: 'Manutenção interna',
-    alt: 'iPhone com botão Home e componentes internos removidos para manutenção',
-  },
-  {
-    image: 'servico-nokia.jpeg',
-    title: 'Nokia K22',
-    service: 'Manutenção de bateria',
-    alt: 'Celular Nokia aberto para manutenção, com a bateria removida',
-  },
-];
 
 function scrollToId(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -158,6 +76,22 @@ export default function App() {
 
     return () => motionPreference.removeEventListener('change', updateMotionPreference);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark-theme', darkMode);
+    document.documentElement.style.colorScheme = darkMode ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', darkMode ? '#24172a' : '#4B0A5F');
+  }, [darkMode]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
 
   useEffect(() => {
     const quoteSection = document.getElementById('orcamento');
@@ -220,6 +154,7 @@ export default function App() {
 
   return (
     <div className={darkMode ? 'site-shell dark-theme' : 'site-shell'}>
+      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <div className="top-strip">
         <div className="container top-strip-inner">
           <span><span className="dot-live" /> Atendimento técnico com garantia de 90 dias</span>
@@ -257,7 +192,7 @@ export default function App() {
         </div>
       </header>
 
-      <main>
+      <main id="conteudo">
         <section className="hero" id="inicio">
           <div className="hero-glow hero-glow-one" />
           <div className="hero-glow hero-glow-two" />
@@ -340,6 +275,8 @@ export default function App() {
                     key={servicePhotos[activeServicePhoto].image}
                     src={`${import.meta.env.BASE_URL}${servicePhotos[activeServicePhoto].image}`}
                     alt={servicePhotos[activeServicePhoto].alt}
+                    loading="lazy"
+                    decoding="async"
                     initial={{ opacity: 0, scale: 1.015 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.99 }}
@@ -433,7 +370,7 @@ export default function App() {
             </motion.div>
             <motion.div className="quote-form-wrap" initial={revealInitial} whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={{ ...reveal, visible: { ...reveal.visible, transition: { ...reveal.visible.transition, delay: 0.1 } } }}>
               {sent ? (
-                <div className="success-state">
+                <div className="success-state" role="status" aria-live="polite">
                   <div className="success-icon"><Check size={26} /></div>
                   <h3>Pedido recebido.</h3>
                   <p>Seu pedido foi preparado e a conversa será aberta no WhatsApp da Yuri Cell para a equipe continuar o atendimento.</p>
@@ -470,13 +407,27 @@ export default function App() {
             <motion.div className="faq-list" initial={revealInitial} whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={{ ...reveal, visible: { ...reveal.visible, transition: { ...reveal.visible.transition, delay: 0.1 } } }}>
               {faqs.map((faq, index) => (
                 <div className={activeFaq === index ? 'faq-item faq-open' : 'faq-item'} key={faq.question}>
-                  <button onClick={() => setActiveFaq(activeFaq === index ? -1 : index)}>
+                  <button
+                    type="button"
+                    onClick={() => setActiveFaq(activeFaq === index ? -1 : index)}
+                    aria-expanded={activeFaq === index}
+                    aria-controls={`faq-answer-${index}`}
+                    id={`faq-question-${index}`}
+                  >
                     <span>{faq.question}</span>
                     <ChevronDown size={18} />
                   </button>
                   <AnimatePresence initial={false}>
                     {activeFaq === index && (
-                      <motion.div className="faq-answer" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+                      <motion.div
+                        className="faq-answer"
+                        id={`faq-answer-${index}`}
+                        role="region"
+                        aria-labelledby={`faq-question-${index}`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                      >
                         <p>{faq.answer}</p>
                       </motion.div>
                     )}
