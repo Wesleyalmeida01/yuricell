@@ -32,12 +32,5 @@
     "paths": {
       "@/*": ["./src/*"]
     }
-  },
-  "exclude": [
-    "src/routeTree.gen.ts",
-    "src/router.tsx",
-    "src/routes/__root.tsx",
-    "src/server.ts",
-    "src/start.ts"
-  ]
+  }
 }
