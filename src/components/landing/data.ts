@@ -9,14 +9,15 @@ import {
   Smartphone,
   Wrench,
   Zap,
-} from 'lucide-react';
+} from "lucide-react";
+export const INSTAGRAM_URL = "https://www.instagram.com/yuri_cell_2018?dlrf=MTV4Z2g4NHY5Zmcxdw==";
+export const WHATSAPP_NUMBER = "5585985867574";
+export const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/place/Yuri+cell/@-3.8258687,-38.5501991,17z/data=!3m1!4b1!4m6!3m5!1s0x7c74f768ba1882f:0x2e7d416afd687c11!8m2!3d-3.8258687!4d-38.5501991!16s%2Fg%2F11h1yw09p1";
 
-export const quoteSchemaFields = {
-  name: 'Digite seu nome.',
-  phone: 'Digite um telefone com DDD válido.',
-  device: 'Informe o aparelho.',
-  message: 'Conte um pouco sobre o problema.',
-};
+export function whatsappUrl(message = "Olá, Yuri Cell! Gostaria de solicitar um orçamento.") {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 export const services = [
   { icon: Smartphone, tag: 'Mais procurado', title: 'Troca de tela', text: 'Tela quebrada, manchada ou sem toque? Devolvemos a nitidez e a sensibilidade do seu aparelho.' },
@@ -56,8 +57,8 @@ export const faqs = [
 export const deviceCategories = ['CELULARES', 'NOTEBOOKS', 'TABLETS', 'SMARTWATCHES', 'DESKTOPS'];
 
 export const servicePhotos = [
-  { image: 'servico-android-tela-1.jpeg', title: 'Samsung Galaxy A02s', service: 'Reparo de tela', alt: 'Smartphone Android com tela danificada ao lado de outro aparelho com a tela funcionando' },
-  { image: 'servico-android-tela-2.jpeg', title: 'Motorola Moto E7', service: 'Reparo de tela', alt: 'Dois smartphones Android: um em funcionamento e outro com a tela quebrada' },
-  { image: 'servico-iphone.jpeg', title: 'iPhone 6s', service: 'Manutenção interna', alt: 'iPhone com botão Home e componentes internos removidos para manutenção' },
-  { image: 'servico-nokia.jpeg', title: 'Nokia K22', service: 'Manutenção de bateria', alt: 'Celular Nokia aberto para manutenção, com a bateria removida' },
+  { image: "/servico-android-tela-1.jpeg", title: 'Samsung Galaxy A02s', service: 'Reparo de tela', alt: 'Smartphone Android com tela danificada ao lado de outro aparelho com a tela funcionando' },
+  { image: "/servico-android-tela-2.jpeg", title: 'Motorola Moto E7', service: 'Reparo de tela', alt: 'Dois smartphones Android: um em funcionamento e outro com a tela quebrada' },
+  { image: "/servico-iphone.jpeg", title: 'iPhone 6s', service: 'Manutenção interna', alt: 'iPhone com botão Home e componentes internos removidos para manutenção' },
+  { image: "/servico-nokia.jpeg", title: 'Nokia K22', service: 'Manutenção de bateria', alt: 'Celular Nokia aberto para manutenção, com a bateria removida' },
 ];
