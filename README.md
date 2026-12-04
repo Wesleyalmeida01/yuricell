@@ -15,11 +15,15 @@ npm run dev
 
 ```sh
 npm test
+npx playwright install chromium
+npm run test:e2e
 npx tsc --noEmit
 npm run build
 ```
 
+`npm run build` também verifica os limites de tamanho comprimido dos bundles JS e CSS.
+
 ## Publicação
 
-O deploy é feito automaticamente no GitHub Pages quando há um push para a branch
-`main`. O workflow gera o site estático na pasta `dist`.
+O deploy é feito automaticamente no GitHub Pages após as verificações em pushes para
+`main` ou `master`. Pull requests para essas branches executam as verificações sem publicar.

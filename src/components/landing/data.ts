@@ -10,16 +10,64 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
-export const INSTAGRAM_URL = "https://www.instagram.com/yuri_cell_2018?dlrf=MTV4Z2g4NHY5Zmcxdw==";
-export const WHATSAPP_NUMBER = "5585985867574";
-export const GOOGLE_MAPS_URL =
-  "https://www.google.com/maps/place/Yuri+cell/@-3.8258687,-38.5501991,17z/data=!3m1!4b1!4m6!3m5!1s0x7c74f768ba1882f:0x2e7d416afd687c11!8m2!3d-3.8258687!4d-38.5501991!16s%2Fg%2F11h1yw09p1";
+import type { LucideIcon } from "lucide-react";
+import business from "@/data/business.json";
+
+export interface NavigationItem {
+  id: string;
+  label: string;
+}
+
+export interface Service {
+  icon: LucideIcon;
+  tag: string;
+  title: string;
+  text: string;
+}
+
+export interface Benefit {
+  icon: LucideIcon;
+  title: string;
+  text: string;
+}
+
+export interface Testimonial {
+  name: string;
+  detail: string;
+  text: string;
+  initials: string;
+  source: "google" | "unverified";
+}
+
+export interface FAQ {
+  question: string;
+  answer: string;
+}
+
+export interface ServicePhoto {
+  image: string;
+  title: string;
+  service: string;
+  alt: string;
+}
+
+export const INSTAGRAM_URL = business.instagramUrl;
+export const WHATSAPP_NUMBER = business.telephone.replace(/\D/g, "");
+export const GOOGLE_MAPS_URL = business.location.googleMapsUrl;
+
+export const navItems: NavigationItem[] = [
+  { id: "servicos", label: "Serviços" },
+  { id: "trabalhos", label: "Trabalhos" },
+  { id: "diferenciais", label: "Por que nós" },
+  { id: "depoimentos", label: "Avaliações" },
+  { id: "duvidas", label: "Dúvidas" },
+];
 
 export function whatsappUrl(message = "Olá, Yuri Cell! Gostaria de solicitar um orçamento.") {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-export const services = [
+export const services: Service[] = [
   {
     icon: Smartphone,
     tag: "Mais procurado",
@@ -70,7 +118,7 @@ export const services = [
   },
 ];
 
-export const benefits = [
+export const benefits: Benefit[] = [
   {
     icon: Zap,
     title: "Agilidade de verdade",
@@ -93,52 +141,66 @@ export const benefits = [
   },
 ];
 
-export const testimonials = [
+export const testimonials: Testimonial[] = [
   {
     name: "Marcel Lopes",
     detail: "Avaliação escrita no Google",
     text: "Profissional excelente, atencioso e capaz de lidar com qualquer problema que possa surgir com seu celular!",
     initials: "ML",
+    source: "google",
   },
   {
     name: "Keke Almeida",
     detail: "Avaliação escrita no Google",
     text: "Confiança e qualidade, com uma equipe de trabalho habilidosa. Sem falar no atendimento diferenciado.",
     initials: "KA",
+    source: "google",
   },
   {
     name: "Apolonia Souza",
     detail: "Avaliação escrita no Google",
     text: "Excelente atendimento, com grande variedade de opções. Recomendo muito.",
     initials: "AS",
+    source: "google",
+  },
+  {
+    name: "wesley Almeida",
+    detail: "Avaliação escrita no Google",
+    text: "Deixei meu notebook para ser realizado upgrade e formatação do equipamento, cuidado e atenção com cliente são prioridade, meu equipamento ficou muito bom, muito obrigado!!",
+    initials: "WA",
+    source: "google",
   },
   {
     name: "Ana Beatriz",
     detail: "Avaliação neutra",
     text: "Atendimento claro, com explicação sobre o problema e opções antes da realização do serviço.",
     initials: "AB",
+    source: "unverified",
   },
   {
     name: "Fernando Marcos",
     detail: "Avaliação neutra",
     text: "Equipe atenciosa e demonstração de cuidado com o aparelho durante o diagnóstico.",
     initials: "FM",
+    source: "unverified",
   },
   {
     name: "Isabel Fernandes",
     detail: "Avaliação neutra",
     text: "O processo foi organizado, com comunicação sobre o prazo e o orçamento antes do conserto.",
     initials: "IF",
+    source: "unverified",
   },
   {
     name: "Carlos Mendes",
     detail: "Avaliação neutra",
     text: "Suporte próximo e orientação objetiva para encontrar a melhor solução para o aparelho.",
     initials: "CM",
+    source: "unverified",
   },
 ];
 
-export const faqs = [
+export const faqs: FAQ[] = [
   {
     question: "Qual é o prazo para o conserto?",
     answer:
@@ -161,9 +223,15 @@ export const faqs = [
   },
 ];
 
-export const deviceCategories = ["CELULARES", "NOTEBOOKS", "TABLETS", "SMARTWATCHES", "DESKTOPS"];
+export const deviceCategories = [
+  "CELULARES",
+  "NOTEBOOKS",
+  "TABLETS",
+  "SMARTWATCHES",
+  "DESKTOPS",
+] as const;
 
-export const servicePhotos = [
+export const servicePhotos: ServicePhoto[] = [
   {
     image: "/servico-android-tela-1.jpeg",
     title: "Samsung Galaxy A02s",

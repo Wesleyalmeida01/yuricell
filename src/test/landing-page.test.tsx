@@ -42,6 +42,9 @@ describe("Landing page", () => {
 
     expect(await screen.findByText("Digite seu nome.")).toBeInTheDocument();
     expect(screen.getByText("Digite um telefone com DDD válido.")).toBeInTheDocument();
+    const nameInput = screen.getByRole("textbox", { name: /seu nome/i });
+    expect(nameInput).toHaveAttribute("aria-describedby", "quote-name-error");
+    expect(document.getElementById("quote-name-error")).toHaveTextContent("Digite seu nome.");
     expect(openWindow).not.toHaveBeenCalled();
   });
 
