@@ -4,6 +4,12 @@ import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import business from "./src/data/business.json";
 
+const repositoryName = process.env["GITHUB_REPOSITORY"]?.split("/")[1];
+const base =
+  process.env["GITHUB_PAGES"] === "true" && repositoryName && !repositoryName.endsWith(".github.io")
+    ? `/${repositoryName}/`
+    : "/";
+
 function businessSchemaPlugin(): Plugin {
   const schema = JSON.stringify({
     "@context": "https://schema.org",
@@ -48,7 +54,7 @@ function businessSchemaPlugin(): Plugin {
 }
 
 export default defineConfig({
-  base: "/",
+  base,
   plugins: [react(), tailwindcss(), businessSchemaPlugin()],
   resolve: {
     alias: {
