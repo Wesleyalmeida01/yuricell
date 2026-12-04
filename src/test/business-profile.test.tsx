@@ -13,9 +13,11 @@ describe("testimonial carousel", () => {
     );
     expect(testimonials).toHaveLength(8);
 
-    fireEvent.click(screen.getByRole("button", { name: "Ver avaliação 4" }));
     expect(await screen.findByText("wesley Almeida")).toBeInTheDocument();
     expect(screen.getByText("Avaliação escrita no Google")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Ver avaliação 2" }));
+    expect(await screen.findByText("Marcel Lopes")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Ver avaliação 5" }));
     expect(await screen.findByText("Ana Beatriz")).toBeInTheDocument();

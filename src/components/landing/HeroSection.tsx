@@ -2,10 +2,10 @@ import { m } from "framer-motion";
 import { ArrowRight, Check, ShieldCheck, Star } from "lucide-react";
 
 import { WhatsAppIcon } from "@/components/landing/WhatsAppIcon";
-import { deviceCategories, whatsappUrl } from "@/components/landing/data";
+import { deviceCategories, publicAssetUrl, whatsappUrl } from "@/components/landing/data";
 import business from "@/data/business.json";
 
-const heroPhoto = "/servico-android-tela-1.jpeg";
+const heroPhoto = publicAssetUrl("servico-android-tela-1.jpeg");
 
 export function HeroSection() {
   return (

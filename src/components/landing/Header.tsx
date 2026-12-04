@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import { WhatsAppIcon } from "@/components/landing/WhatsAppIcon";
-import { navItems, whatsappUrl } from "@/components/landing/data";
+import { navItems, publicAssetUrl, whatsappUrl } from "@/components/landing/data";
 
-const logo = "/yuricell-symbol-dark.png";
+const logo = publicAssetUrl("yuricell-symbol-dark.png");
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);

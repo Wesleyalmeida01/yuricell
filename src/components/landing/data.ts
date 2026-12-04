@@ -55,6 +55,10 @@ export const INSTAGRAM_URL = business.instagramUrl;
 export const WHATSAPP_NUMBER = business.telephone.replace(/\D/g, "");
 export const GOOGLE_MAPS_URL = business.location.googleMapsUrl;
 
+export function publicAssetUrl(fileName: string) {
+  return `${import.meta.env.BASE_URL}${fileName}`;
+}
+
 export const navItems: NavigationItem[] = [
   { id: "servicos", label: "Serviços" },
   { id: "trabalhos", label: "Trabalhos" },
@@ -143,6 +147,13 @@ export const benefits: Benefit[] = [
 
 export const testimonials: Testimonial[] = [
   {
+    name: "wesley Almeida",
+    detail: "Avaliação escrita no Google",
+    text: "Deixei meu notebook para ser realizado upgrade e formatação do equipamento, cuidado e atenção com cliente são prioridade, meu equipamento ficou muito bom, muito obrigado!!",
+    initials: "WA",
+    source: "google",
+  },
+  {
     name: "Marcel Lopes",
     detail: "Avaliação escrita no Google",
     text: "Profissional excelente, atencioso e capaz de lidar com qualquer problema que possa surgir com seu celular!",
@@ -161,13 +172,6 @@ export const testimonials: Testimonial[] = [
     detail: "Avaliação escrita no Google",
     text: "Excelente atendimento, com grande variedade de opções. Recomendo muito.",
     initials: "AS",
-    source: "google",
-  },
-  {
-    name: "wesley Almeida",
-    detail: "Avaliação escrita no Google",
-    text: "Deixei meu notebook para ser realizado upgrade e formatação do equipamento, cuidado e atenção com cliente são prioridade, meu equipamento ficou muito bom, muito obrigado!!",
-    initials: "WA",
     source: "google",
   },
   {
@@ -233,25 +237,25 @@ export const deviceCategories = [
 
 export const servicePhotos: ServicePhoto[] = [
   {
-    image: "/servico-android-tela-1.jpeg",
+    image: publicAssetUrl("servico-android-tela-1.jpeg"),
     title: "Samsung Galaxy A02s",
     service: "Reparo de tela",
     alt: "Smartphone Android com tela danificada ao lado de outro aparelho com a tela funcionando",
   },
   {
-    image: "/servico-android-tela-2.jpeg",
+    image: publicAssetUrl("servico-android-tela-2.jpeg"),
     title: "Motorola Moto E7",
     service: "Reparo de tela",
     alt: "Dois smartphones Android: um em funcionamento e outro com a tela quebrada",
   },
   {
-    image: "/servico-iphone.jpeg",
+    image: publicAssetUrl("servico-iphone.jpeg"),
     title: "iPhone 6s",
     service: "Manutenção interna",
     alt: "iPhone com botão Home e componentes internos removidos para manutenção",
   },
   {
-    image: "/servico-nokia.jpeg",
+    image: publicAssetUrl("servico-nokia.jpeg"),
     title: "Nokia K22",
     service: "Manutenção de bateria",
     alt: "Celular Nokia aberto para manutenção, com a bateria removida",
