@@ -51,4 +51,17 @@ describe("useAutoAdvance", () => {
     act(() => vi.advanceTimersByTime(9000));
     expect(result.current.index).toBe(0);
   });
+
+  it("waits until enabled before advancing", () => {
+    const { result, rerender } = renderHook(({ enabled }) => useAutoAdvance(2, enabled), {
+      initialProps: { enabled: false },
+    });
+
+    act(() => vi.advanceTimersByTime(9000));
+    expect(result.current.index).toBe(0);
+
+    rerender({ enabled: true });
+    act(() => vi.advanceTimersByTime(4500));
+    expect(result.current.index).toBe(1);
+  });
 });

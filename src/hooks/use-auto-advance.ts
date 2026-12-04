@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
-export function useAutoAdvance(length: number) {
+export function useAutoAdvance(length: number, enabled = true) {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [interactionActive, setInteractionActive] = useState(false);
-  const active = !interactionActive && !reduce;
+  const active = enabled && !interactionActive && !reduce;
 
   useEffect(() => {
     if (!active) return undefined;

@@ -50,6 +50,18 @@ test("mobile navigation opens and closes when a section is selected", async ({ p
   );
 });
 
+test("shows Wesley's review alongside Keke's in the first reviews slide", async ({ page }) => {
+  await page.goto("/");
+
+  const reviews = page.getByRole("region", { name: "Avaliações dos clientes" });
+  await reviews.scrollIntoViewIfNeeded();
+  await expect(reviews.getByText("Keke Almeida")).toBeVisible();
+  await expect(reviews.getByText("wesley Almeida")).toBeVisible();
+
+  await reviews.getByRole("button", { name: "Ver conjunto de avaliações 2" }).click();
+  await expect(reviews.getByText("Marcel Lopes")).toBeVisible();
+});
+
 test("quote form opens WhatsApp with the submitted details", async ({ page }) => {
   await page.context().route("**/*", (route) => {
     const hostname = new URL(route.request().url()).hostname;

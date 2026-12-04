@@ -1,5 +1,6 @@
-import { AnimatePresence, m } from "framer-motion";
+import { AnimatePresence, m, useInView } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Quote, Star, Wrench } from "lucide-react";
+import { useRef } from "react";
 
 import { Reveal, Eyebrow } from "@/components/landing/primitives";
 import { GOOGLE_MAPS_URL, servicePhotos, testimonials } from "@/components/landing/data";
@@ -114,11 +115,16 @@ export function WorkGallery() {
 }
 
 export function ReviewsSection() {
-  const reviews = useAutoAdvance(testimonials.length);
-  const review = testimonials[reviews.index] ?? testimonials[0]!;
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const isInView = useInView(sectionRef, { amount: 0.3 });
+  const reviewGroups = Array.from({ length: Math.ceil(testimonials.length / 2) }, (_, index) =>
+    testimonials.slice(index * 2, index * 2 + 2),
+  );
+  const reviews = useAutoAdvance(reviewGroups.length, isInView);
+  const reviewGroup = reviewGroups[reviews.index] ?? reviewGroups[0]!;
 
   return (
-    <section id="depoimentos" className="scroll-mt-20 py-24 lg:py-32">
+    <section ref={sectionRef} id="depoimentos" className="scroll-mt-20 py-24 lg:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:px-8">
         <Reveal>
           <Eyebrow>Avaliações no Google</Eyebrow>
@@ -155,39 +161,53 @@ export function ReviewsSection() {
         <Reveal delay={0.1}>
           <div
             {...reviews.bind}
-            className="relative rounded-[2rem] border border-border bg-card p-8 shadow-soft sm:p-12"
+            role="region"
+            aria-roledescription="carrossel"
+            aria-label="Avaliações dos clientes"
+            className="relative rounded-[2rem] border border-border bg-card p-6 shadow-soft sm:p-8"
           >
-            <Quote size={44} className="text-accent" fill="currentColor" />
-            <div className="min-h-[200px]">
+            <div className="mb-5 flex items-center gap-2 text-accent">
+              <Quote size={28} fill="currentColor" />
+              <span className="text-sm font-semibold">Clientes no Google</span>
+            </div>
+            <div className="min-h-[260px]">
               <AnimatePresence mode="wait" initial={false}>
                 <m.div
                   key={reviews.index}
+                  className="grid gap-4 md:grid-cols-2"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.35 }}
                 >
-                  <p className="mt-6 font-display text-2xl leading-snug font-medium text-balance sm:text-3xl">
-                    “{review.text}”
-                  </p>
-                  <div className="mt-8 flex items-center gap-4">
-                    <span className="grid size-12 place-items-center rounded-full bg-primary font-bold text-primary-foreground">
-                      {review.initials}
-                    </span>
-                    <div>
-                      <b className="block">{review.name}</b>
-                      <small className="text-muted-foreground">{review.detail}</small>
-                    </div>
-                  </div>
+                  {reviewGroup.map((review) => (
+                    <article
+                      key={review.name}
+                      className="flex min-h-[260px] flex-col justify-between rounded-2xl border border-border bg-background/60 p-5 sm:p-6"
+                    >
+                      <p className="font-display text-lg leading-snug font-medium text-balance sm:text-xl">
+                        “{review.text}”
+                      </p>
+                      <div className="mt-6 flex items-center gap-3">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary font-bold text-primary-foreground">
+                          {review.initials}
+                        </span>
+                        <div>
+                          <b className="block">{review.name}</b>
+                          <small className="text-muted-foreground">{review.detail}</small>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
                 </m.div>
               </AnimatePresence>
             </div>
             <div className="mt-8 flex items-center gap-2">
-              {testimonials.map((item, index) => (
+              {reviewGroups.map((_, index) => (
                 <button
-                  key={`${item.name}-${index}`}
+                  key={index}
                   onClick={() => reviews.setIndex(index)}
-                  aria-label={`Ver avaliação ${index + 1}`}
+                  aria-label={`Ver conjunto de avaliações ${index + 1}`}
                   aria-current={index === reviews.index ? "true" : undefined}
                   className={`h-2 rounded-full transition-all ${index === reviews.index ? "w-8 bg-accent" : "w-2 bg-border hover:bg-muted-foreground"}`}
                 />

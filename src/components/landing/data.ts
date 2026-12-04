@@ -147,6 +147,13 @@ export const benefits: Benefit[] = [
 
 export const testimonials: Testimonial[] = [
   {
+    name: "Keke Almeida",
+    detail: "Avaliação escrita no Google",
+    text: "Confiança e qualidade, com uma equipe de trabalho habilidosa. Sem falar no atendimento diferenciado.",
+    initials: "KA",
+    source: "google",
+  },
+  {
     name: "wesley Almeida",
     detail: "Avaliação escrita no Google",
     text: "Deixei meu notebook para ser realizado upgrade e formatação do equipamento, cuidado e atenção com cliente são prioridade, meu equipamento ficou muito bom, muito obrigado!!",
@@ -158,13 +165,6 @@ export const testimonials: Testimonial[] = [
     detail: "Avaliação escrita no Google",
     text: "Profissional excelente, atencioso e capaz de lidar com qualquer problema que possa surgir com seu celular!",
     initials: "ML",
-    source: "google",
-  },
-  {
-    name: "Keke Almeida",
-    detail: "Avaliação escrita no Google",
-    text: "Confiança e qualidade, com uma equipe de trabalho habilidosa. Sem falar no atendimento diferenciado.",
-    initials: "KA",
     source: "google",
   },
   {
